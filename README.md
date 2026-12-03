@@ -2,6 +2,8 @@
 
 ### Replicant Card — By DanimanX
 
+[![Follow @DanimanX on X](https://img.shields.io/badge/follow-%40DanimanX-000000?logo=x&logoColor=white)](https://x.com/DanimanX)
+
 An open-hardware **Intel Cyclone V compute card for the Analogue Pocket cartridge slot**. It has its own 29K-ALM
 FPGA, 128 MB of SDRAM, a microSD boot slot and a LiPo power path. Everything ships ready to order from JLCPCB:
 Gerbers, drill files, BOM and pick-and-place.
@@ -94,6 +96,10 @@ compute core that runs on it, and the matching Pocket-side core, live in
 
 Rev C is a complete, DRC-clean, fully routed design that has **not yet been built and tested**. See
 [docs/HARDWARE.md §9](docs/HARDWARE.md#9-status-and-known-limitations) before ordering.
+
+## Author
+
+**DanimanX**: X [@DanimanX](https://x.com/DanimanX) · GitHub [@DanimanX](https://github.com/DanimanX)
 
 ## License
 
