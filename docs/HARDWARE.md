@@ -200,9 +200,28 @@ Upload `hardware/jlcpcb/ReplicantCard_RevC_gerbers.zip` with:
 
 For assembly, use `bom_jlcpcb.csv` and `cpl_jlcpcb.csv` (origin = lower-left board corner, same as the Gerbers):
 
-- **Not stocked by JLCPCB:**
-  - **U1 5CEBA5F23C8N.** Order it through JLCPCB Global Sourcing or consign it. 5CEBA7F23C8N is a drop-in upgrade.
-  - **U2/U3 IS42S16320F-6TL.** AS4C32M16SB-7TCN is pin-compatible. Order through Global Sourcing as well.
+- **FPGA and SDRAM come from LCSC.** They are the two most expensive and lowest-stock parts, so check them first.
+  - **U1 5CEBA5F23C8N:** LCSC [C1550659](https://www.lcsc.com/product-detail/C1550659.html), about US$82 on
+    2026-12-03, with very low stock. If it shows 0, use JLCPCB Global Sourcing or consign an authorized-distributor
+    part. 5CEBA7F23C8N is a drop-in upgrade. Avoid very cheap marketplace FPGAs: they are often counterfeit or
+    reclaimed.
+  - **U2/U3 IS42S16320F-6TL:** LCSC [C17672183](https://jlcpcb.com/partdetail/IS42S16320F-6TL/C17672183), about
+    US$19–23. AS4C32M16SB-7TCN is pin-compatible.
+
+### Cost estimate (2026-12-03, USD, before shipping and import taxes)
+
+| | 2 assembled cards | per card |
+|---|---:|---:|
+| 6-layer PCB (5 pcs, ENIG, beveled gold fingers) | 40–80 | |
+| PCBA (setup, stencil, extended-part fees, BGA, double-sided) | 60–110 | |
+| FPGA | | 82–137 |
+| 2 × SDRAM | | 38–46 |
+| Everything else on the BOM | | 15–20 |
+| LiPo, gap pad, spreader, printed shell | | 8–15 |
+| **Total** | **≈ 400–630** | **≈ 200–315** |
+
+The FPGA is about half the cost of a card. With 5 assembled cards the fixed fees are spread out, so the price drops to
+roughly US$170–230 each. Get the exact figure from the JLCPCB quote.
 - **DNP:** J3 (Tag-Connect pads only) and J5 (the edge fingers are copper, not a part).
 - **Check the CPL preview.** JLCPCB uses its own zero-rotation conventions for some packages (SOT-23, SOT-583, TSOP),
   so confirm pin 1 of every IC in the online preview and rotate where needed.

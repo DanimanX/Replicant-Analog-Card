@@ -198,8 +198,8 @@ def C(ref, val, a, b="GND", side="T", x=None, y=None, rot=0, near=None, note="")
 def define_parts():
     balls = fpga_ball_nets()
     # ---------------- FPGA ----------------
-    part("U1", "BGA-484_23.0x23.0mm_Layout22x22_P1.0mm", "5CEBA5F23C8N", "5CEBA5F23C8N", "", "T",
-         *BGA_C, 0, balls, "Cyclone V E 29K ALMs (pin-compatible 5CEBA7F23C8N). Not stocked by JLCPCB: Global Sourcing / consign")
+    part("U1", "BGA-484_23.0x23.0mm_Layout22x22_P1.0mm", "5CEBA5F23C8N", "5CEBA5F23C8N", "C1550659", "T",
+         *BGA_C, 0, balls, "Cyclone V E 29K ALMs (pin-compatible 5CEBA7F23C8N). LCSC C1550659 (low stock: check before ordering, else Global Sourcing / consign)")
 
     # ---------------- SDRAM x2 (shared bus, CS split by U5) ----------------
     sd = {"1": "+3V3", "14": "+3V3", "27": "+3V3", "3": "+3V3", "9": "+3V3", "43": "+3V3", "49": "+3V3",
@@ -212,9 +212,9 @@ def define_parts():
     for pin, d in zip(["2", "4", "5", "7", "8", "10", "11", "13", "42", "44", "45", "47", "48", "50", "51", "53"], range(16)):
         sd[pin] = f"SDRAM_DQ{d}"
     tsop = "TSOP-II-54_22.2x10.16mm_P0.8mm"
-    part("U2", tsop, "IS42S16320F-6TL", "IS42S16320F-6TL", "", "T", 117.3, 107.6, 90,
-         {**sd, "19": "SDRAM_CS_N"}, "64 MB SDR SDRAM chip 0 (alt AS4C32M16SB-7TCN). JLCPCB Global Sourcing")
-    part("U3", tsop, "IS42S16320F-6TL", "IS42S16320F-6TL", "", "T", 140.7, 107.6, 90,
+    part("U2", tsop, "IS42S16320F-6TL", "IS42S16320F-6TL", "C17672183", "T", 117.3, 107.6, 90,
+         {**sd, "19": "SDRAM_CS_N"}, "64 MB SDR SDRAM chip 0 (alt AS4C32M16SB-7TCN). LCSC C17672183")
+    part("U3", tsop, "IS42S16320F-6TL", "IS42S16320F-6TL", "C17672183", "T", 140.7, 107.6, 90,
          {**sd, "19": "SDRAM_CS1_N"}, "64 MB SDR SDRAM chip 1 (CS via U5)")
     part("U5", "SOT-23-5", "SN74LVC1G04DBVR", "SN74LVC1G04DBVR", "C7827", "B", 129.0, 104.5, 0,
          {"2": "SDRAM_CS_N", "3": "GND", "4": "SDRAM_CS1_N", "5": "+3V3"}, "SDRAM chip-1 CS inverter")
