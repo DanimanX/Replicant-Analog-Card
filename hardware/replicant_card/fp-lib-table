@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "replicant")(type "KiCad")(uri "${KIPRJMOD}/replicant.pretty")(options "")(descr "Vendored KiCad footprints + Pocket edge connector"))
+)

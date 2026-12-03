@@ -1,0 +1,9 @@
+# KiCad local / generated
+*.kicad_prl
+*-backup*/
+*.bak
+fp-info-cache
+_autosave-*
+hardware/jlcpcb/gerbers/
+# Python
+__pycache__/

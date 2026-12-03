@@ -1,0 +1,4 @@
+(version 1)
+(rule "pads_with_own_plane_via"
+  (condition "A.Type == 'Pad' && A.NetName == 'GND'")
+  (constraint min_resolved_spokes 1))
