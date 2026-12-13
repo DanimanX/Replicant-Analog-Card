@@ -40,6 +40,7 @@
       (place R35 1525000 -1155000 front 90)
     )
     (component replicant:R_0402_1005Metric::1
+      (place R36 1073600 -1498100 front 90)
       (place R27 1057500 -1503000 front 0)
       (place R17 1036000 -1162500 front 0)
       (place R24 1306000 -1155500 front 0)
@@ -76,7 +77,7 @@
       (place C70 1136500 -1192000 front 0)
       (place C58 1074500 -1157000 front 0)
       (place C69 1090000 -1626000 front 0)
-      (place C66 1084500 -1499000 front 0)
+      (place C66 1093200 -1499000 front 0)
       (place C63 1023000 -1348000 front 0)
       (place C57 1031500 -1210500 front 0)
       (place C68 1060500 -1566500 front 0)
@@ -1024,7 +1025,7 @@
         (via "Via[0-5]_400:200_um" 1285000 -1635000
           (type protect)
         )
-        (via "Via[0-5]_400:200_um" 1068300 -1503000
+        (via "Via[0-5]_400:200_um" 1069600 -1486600
           (type protect)
         )
         (via "Via[0-5]_400:200_um" 1560000 -1085000
@@ -1075,7 +1076,7 @@
         (via "Via[0-5]_400:200_um" 1535000 -1010000
           (type protect)
         )
-        (via "Via[0-5]_400:200_um" 1099800 -1499000
+        (via "Via[0-5]_400:200_um" 1100950 -1490700
           (type protect)
         )
         (via "Via[0-5]_400:200_um" 1510000 -1210000
@@ -3122,8 +3123,9 @@
         )
         (wire
           (path F.Cu 2500
-            1092250 -1499000
-            1099800 -1499000
+            1100950 -1499000
+            1100950 -1491860
+            1100950 -1490700
           )
           (type protect)
         )
@@ -3823,9 +3825,13 @@
           (type protect)
         )
         (wire
-          (path F.Cu 2500
+          (path F.Cu 1500
             1062600 -1503000
-            1068300 -1503000
+            1067200 -1498400
+            1073600 -1498400
+            1073600 -1493000
+            1072000 -1489000
+            1069600 -1486600
           )
           (type protect)
         )
@@ -6687,6 +6693,17 @@
           )
         )
       )
+      (net BQ_TMR
+        (wire
+          (path F.Cu 1200
+            1067500 -1515375
+            1067500 -1511500
+            1073600 -1505400
+            1073600 -1503200
+          )
+          (type protect)
+        )
+      )
       (net BQ_ISET
         (wire
           (path F.Cu 1000
@@ -7401,8 +7418,8 @@
         )
         (wire
           (path F.Cu 3000
-            1076750 -1499000
-            1076750 -1511120
+            1085450 -1499000
+            1085450 -1502430
             1072753 -1515126
           )
           (type protect)
@@ -7454,8 +7471,8 @@
         (wire
           (path F.Cu 3000
             1076220 -1485080
-            1076750 -1485620
-            1076750 -1499000
+            1085450 -1494310
+            1085450 -1499000
           )
           (type protect)
         )
@@ -8994,7 +9011,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_7
+      (net TB_CART_BANK1_7
         (wire
           (path F.Cu 1000
             1518250 -1491375
@@ -9022,7 +9039,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_6
+      (net TB_CART_BANK1_6
         (wire
           (path F.Cu 1000
             1508240 -1475960
@@ -9052,7 +9069,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_5
+      (net TB_CART_BANK1_5
         (wire
           (path F.Cu 1000
             1505248 -1491377
@@ -9091,7 +9108,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_4
+      (net TB_CART_BANK1_4
         (wire
           (path F.Cu 1000
             1498750 -1491375
@@ -9120,7 +9137,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_3
+      (net TB_CART_BANK1_3
         (wire
           (path F.Cu 1000
             1492250 -1491375
@@ -9149,7 +9166,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_2
+      (net TB_CART_BANK1_2
         (wire
           (path F.Cu 1000
             1485750 -1491375
@@ -9182,7 +9199,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_1
+      (net TB_CART_BANK1_1
         (wire
           (path F.Cu 1000
             1479250 -1491375
@@ -9215,7 +9232,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK3_0
+      (net TB_CART_BANK1_0
         (wire
           (path F.Cu 1000
             1472750 -1491375
@@ -9646,7 +9663,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_7
+      (net TB_CART_BANK3_7
         (wire
           (path F.Cu 1000
             1332250 -1491375
@@ -9674,7 +9691,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_6
+      (net TB_CART_BANK3_6
         (wire
           (path F.Cu 1000
             1323010 -1475870
@@ -9703,7 +9720,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_5
+      (net TB_CART_BANK3_5
         (wire
           (path F.Cu 1000
             1319250 -1491375
@@ -9733,7 +9750,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_4
+      (net TB_CART_BANK3_4
         (wire
           (path F.Cu 1000
             1312750 -1491375
@@ -9766,7 +9783,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_3
+      (net TB_CART_BANK3_3
         (wire
           (path F.Cu 1000
             1306250 -1491375
@@ -9798,7 +9815,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_2
+      (net TB_CART_BANK3_2
         (wire
           (path F.Cu 1000
             1299750 -1491375
@@ -9829,7 +9846,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_1
+      (net TB_CART_BANK3_1
         (wire
           (path F.Cu 1000
             1293250 -1491375
@@ -9864,7 +9881,7 @@
           (type protect)
         )
       )
-      (net TB_CART_BANK1_0
+      (net TB_CART_BANK3_0
         (wire
           (path F.Cu 1000
             1286750 -1491375
@@ -10672,7 +10689,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_0
+      (net CART_BANK1_0
         (via "Via[0-5]_400:200_um" 1347500 -1390000
           (type protect)
         )
@@ -10695,7 +10712,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_1
+      (net CART_BANK1_1
         (via "Via[0-5]_400:200_um" 1357500 -1390000
           (type protect)
         )
@@ -10719,7 +10736,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_2
+      (net CART_BANK1_2
         (via "Via[0-5]_400:200_um" 1367500 -1390000
           (type protect)
         )
@@ -10744,7 +10761,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_3
+      (net CART_BANK1_3
         (via "Via[0-5]_400:200_um" 1377500 -1390000
           (type protect)
         )
@@ -10846,7 +10863,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_4
+      (net CART_BANK1_4
         (via "Via[0-5]_400:200_um" 1347500 -1400000
           (type protect)
         )
@@ -10881,7 +10898,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_5
+      (net CART_BANK1_5
         (via "Via[0-5]_400:200_um" 1470910 -1449050
           (type protect)
         )
@@ -10914,7 +10931,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_6
+      (net CART_BANK1_6
         (via "Via[0-5]_400:200_um" 1377500 -1400000
           (type protect)
         )
@@ -10935,7 +10952,7 @@
           (type protect)
         )
       )
-      (net CART_BANK3_7
+      (net CART_BANK1_7
         (via "Via[0-5]_400:200_um" 1387500 -1400000
           (type protect)
         )
@@ -13356,7 +13373,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_0
+      (net CART_BANK3_0
         (via "Via[0-5]_400:200_um" 1307500 -1350000
           (type protect)
         )
@@ -13390,7 +13407,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_1
+      (net CART_BANK3_1
         (via "Via[0-5]_400:200_um" 1240380 -1445040
           (type protect)
         )
@@ -13425,7 +13442,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_2
+      (net CART_BANK3_2
         (via "Via[0-5]_400:200_um" 1337500 -1350000
           (type protect)
         )
@@ -13449,7 +13466,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_3
+      (net CART_BANK3_3
         (via "Via[0-5]_400:200_um" 1319160 -1446560
           (type protect)
         )
@@ -13564,7 +13581,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_4
+      (net CART_BANK3_4
         (via "Via[0-5]_400:200_um" 1292790 -1441790
           (type protect)
         )
@@ -13596,7 +13613,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_5
+      (net CART_BANK3_5
         (via "Via[0-5]_400:200_um" 1317500 -1360000
           (type protect)
         )
@@ -13618,7 +13635,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_6
+      (net CART_BANK3_6
         (via "Via[0-5]_400:200_um" 1327500 -1360000
           (type protect)
         )
@@ -13642,7 +13659,7 @@
           (type protect)
         )
       )
-      (net CART_BANK1_7
+      (net CART_BANK3_7
         (via "Via[0-5]_400:200_um" 1337500 -1360000
           (type protect)
         )

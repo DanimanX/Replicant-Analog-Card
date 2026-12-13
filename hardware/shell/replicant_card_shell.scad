@@ -1,96 +1,99 @@
-// Replicant Card (Rev C) — By DanimanX — Parametric 3D-Printable Enclosure (OpenSCAD)
-// Fits standard Analogue Pocket / Game Boy cartridge slot (5V sense shoulder preserved!)
-// Print in PLA/PETG/Resin (0.16 mm layer height, no supports needed when laid flat).
+// Replicant Card Rev D — By DanimanX. All distances in mm.
+// Component coordinates x = KiCad x - 98.5, y = 177 - KiCad y.
+// Local z increases from each outer surface to the mating plane.
+$fn = 40;
+w = 60.5;
+lip = 39;
+body = 79;
+seam = 3.9;
+rear = 5.8;
+wall = 1.6;
+pack = [68,50,7];
+gap = 0.8;
+tray = [pack.x+2*(wall+gap),pack.y+2*(wall+gap),pack.z+1.5+wall];
+x0 = (w-tray.x)/2;
+y0 = 64;
+led_y = 60.7;
+lug_r = 3.1;
+frame_lugs = [[-2,45],[w+2,52.8],[7,81],[w-7,81]];
+lid_lugs = [for(x=[-2,tray.x+2],y=[6,tray.y-6]) [x,y]];
+assert(y0 > led_y+2 && y0+tray.y > body);
+assert(min([for(p=frame_lugs) p.y-lug_r]) > lip);
 
-$fn = 36;
+module lugs(points,h) {
+    for(p=points) translate([p.x,p.y,0]) cylinder(r=lug_r,h=h);
+}
+module holes(points,h,d,z=-0.1) {
+    for(p=points) translate([p.x,p.y,z]) cylinder(d=d,h=h+0.2);
+}
 
-// External Cartridge Dimensions (mm)
-cart_w        = 60.5;   // Fits 61.0 mm Pocket cartridge bay cleanly
-cart_lower_h  = 39.0;   // Portion inserted inside Analogue Pocket slot
-cart_upper_h  = 40.0;   // Extended upper housing above Pocket top lip (like GB Camera)
-cart_total_h  = cart_lower_h + cart_upper_h; // 79.0 mm total
-cart_lower_t  = 7.8;    // Standard GB/GBC cartridge thickness (keeps 5V sense switch active!)
-cart_upper_t  = 14.6;   // Rear bulge above the Pocket: BGA + 0.5 mm gap pad + 0.5 mm Al spreader + LiPo 503035 (5.0 mm)
-wall          = 1.6;
-pcb_t         = 1.0;
-
-// 1S LiPo pack (503035, 5.0 x 30 x 35 mm, ~500 mAh, 3-wire with 10k NTC) in the rear half,
-// stacked over the component side: PCB top -> BGA (2.1) -> gap pad (0.5) -> Al spreader (0.5) -> Kapton -> LiPo.
-// Shell coordinates: x from the left wall, y from the bottom (edge-finger) end. PCB x = KiCad x - 98.5, y = 177 - KiCad y.
-bat_l         = 35.0;   // along x
-bat_w         = 30.0;   // along y
-bat_t         = 5.0;
-bat_x0        = 13.5;   // KiCad x 112 .. 147
-bat_y0        = 46.0;   // KiCad y 101 .. 131 (entirely in the upper housing, outside the Pocket)
-rib_h         = 2.5;
-
-module half_shell(is_front = true) {
+module frame(front) {
+    depth = front ? seam : rear;
+    z = depth-seam;
     difference() {
         union() {
-            // Lower slot tongue (standard GB/GBC 5V geometry - NO GBA notch!)
-            cube([cart_w, cart_lower_h, cart_lower_t / 2]);
-            // Upper electronics housing (slightly thicker on rear side to clear Pocket back)
-            translate([0, cart_lower_h - 1.0, 0])
-                cube([cart_w, cart_upper_h + 1.0, is_front ? (cart_lower_t / 2) : (cart_upper_t - cart_lower_t / 2)]);
+            translate([0,0,z]) cube([w,body,seam]);
+            if (!front) translate([0,lip+1,0]) cube([w,body-lip-1,z+0.1]);
+            lugs(frame_lugs,depth);
         }
-        // Inner PCB cavity
-        translate([wall, 12.0, wall])
-            cube([cart_w - 2*wall, cart_total_h - 12.0 - wall, 12.0]);
-        // Bottom 32-pin gold edge finger opening
-        translate([3.5, -0.5, wall])
-            cube([cart_w - 7.0, 13.0, 10.0]);
-        // Side USB-C charging port cutout (right side, J2 centre at KiCad y 131.8 -> shell y 45.2)
-        translate([cart_w - wall - 1.0, 40.4, wall])
-            cube([wall + 2.0, 9.6, 4.0]);
-        // Side MicroSD slot (left side, J1 centre at KiCad y 109 -> shell y 68), flush / recessed
-        // Card sits 0.5 mm recessed INSIDE shell with an ergonomic fingernail crescent notch
-        translate([-1.0, 61.0, wall])
-            cube([wall + 2.0, 14.0, 2.6]);
-        translate([0.5, 68.0, wall + 1.3])
-            cylinder(r = 5.0, h = 4.0, center = true, $fn = 24);
-        // Recessed reset pinhole (right side, SW1 at KiCad y 120.3 -> shell y 56.7)
-        translate([cart_w - wall - 1.0, 56.7, 3.0])
-            rotate([0, 90, 0]) cylinder(h = wall + 2.0, d = 2.2);
-        // Battery status windows over D5 (red = charging) and D6 (green = charged), rear half only:
-        // LEDs sit on the component side at KiCad (149.0 / 151.0, 116.3) -> shell (50.5 / 52.5, 60.7)
-        if (!is_front) {
-            for (lx = [50.5, 52.5])
-                translate([lx, 60.7, -0.5]) cylinder(h = wall + 1.0, d = 1.6);
+        // Narrow tongue under the Pocket lip. Leave 2.5 mm over the FPGA edge.
+        // Recess the SOIC flash and microSD socket on the solder side.
+        if (front) {
+            translate([9,35,0.8]) cube([10,9,depth]);
+            translate([1.25,60,1.25]) cube([15,15.5,depth]);
         }
-        // Branding engraved into the outer face of the front half (mirrored so it reads from outside)
-        if (is_front) {
-            translate([cart_w / 2, 64.0, -0.01]) mirror([1, 0, 0])
-                linear_extrude(0.6) text("REPLICANT CARD", size = 4.6, halign = "center", font = "Liberation Sans:style=Bold");
-            translate([cart_w / 2, 56.5, -0.01]) mirror([1, 0, 0])
-                linear_extrude(0.6) text("By DanimanX", size = 3.2, halign = "center", font = "Liberation Sans");
+        translate([1.25,12.75,z+wall]) cube([w-2.5,body-12.75-wall,depth]);
+        if (!front) {
+            translate([1.25,40,wall]) cube([w-2.5,body-40-wall,depth]);
+            translate([17,35,z+0.9]) cube([26,6,depth]);
+            for(x=[50.5,52.5])
+                translate([x,led_y,-0.1]) cylinder(d=1.6,h=depth+1);
         }
-        // Rear half: vent slots on the top edge above the BGA/battery stack + JST-SH cable notch
-        if (!is_front) {
-            for (i = [0:5])
-                translate([16.0 + i*5.0, cart_total_h - wall - 0.5, wall + 1.0])
-                    cube([2.0, wall + 1.0, cart_upper_t - cart_lower_t/2 - wall - 2.0]);
+        translate([3.5,-1,z+wall]) cube([w-7,14,seam]);
+        // Cut ports relative to PCB centre. USB and reset are on the component side.
+        translate([w-2,39.9,front ? depth-0.7 : depth-3.95])
+            cube([4,10.6,5]);
+        translate([w-2,56.7,depth+(front ? 1.25 : -1.25)])
+            rotate([0,90,0]) cylinder(d=2.4,h=5);
+        translate([-2,60.7,front ? depth-2.8 : depth-0.65]) cube([4,14.6,4]);
+        if (front) {
+            translate([0,68,-0.1]) cylinder(r=4,h=depth+1);
+            for(t=[["REPLICANT CARD",64,4.3],["By DanimanX",56.5,3.2]])
+                translate([w/2,t[1],-0.01]) mirror([1,0,0])
+                    linear_extrude(0.55) text(t[0],size=t[2],halign="center",font="Liberation Sans:style=Bold");
         }
-        // M2.5 screw bosses through-holes
-        for (mx = [7.5, cart_w - 7.5]) {
-            translate([mx, 35.5, -0.5]) cylinder(h = 15.0, d = is_front ? 2.6 : 2.1);
+        holes(frame_lugs,depth,front ? 2.4 : 1.7);
+    }
+    // Opposing locating ledges capture the 1 mm board with 0.15 mm total play.
+    for (x=[1.2,w-2.2],y=[16,31])
+        translate([x,y,z+wall-0.1]) cube([1,5,seam-wall-0.575+0.1]);
+}
+
+module tray_part(lid) {
+    h = lid ? wall : tray.z;
+    difference() {
+        union() {
+            cube([tray.x,tray.y,h]);
+            lugs(lid_lugs,h);
         }
+        if (!lid) translate([wall,wall,-0.1])
+            cube([pack.x+2*gap,pack.y+2*gap,h-wall+0.1]);
+        holes(lid_lugs,lid ? h : 7, lid ? 2.4 : 1.7);
     }
 }
 
-// Battery retention: four L-shaped corner ribs on the inside of the rear (thick) half
-module battery_ribs() {
-    c = 0.3; // clearance around the pack
-    for (cx = [0, 1], cy = [0, 1]) {
-        x = bat_x0 - c - 1.2 + cx * (bat_l + 2*c + 1.2);
-        y = bat_y0 - c - 1.2 + cy * (bat_w + 2*c + 1.2);
-        translate([x, y + (cy ? -4.8 : 0), wall]) cube([1.2, 6.0, rib_h]);
-        translate([x + (cx ? -4.8 : 0), y, wall]) cube([6.0, 1.2, rib_h]);
+module back() {
+    difference() {
+        union() {
+            translate([0,0,tray.z-0.1]) frame(false);
+            translate([x0,y0,0]) tray_part(false);
+        }
+        // Insulated cable passage beside the SDRAM, opposite J4.
+        translate([54.5,66,tray.z-wall-0.1]) cube([3.6,7,2*wall+0.2]);
     }
 }
 
-// Render front & back halves side-by-side ready for slicing
-translate([0, 0, 0])          half_shell(true);
-// The rear half is printed interior-up and flipped over the PCB component side at assembly, so it is
-// modelled in PCB top-view coordinates and mirrored here; otherwise its USB-C / microSD / reset
-// openings and the battery bay end up on the wrong side once closed.
-translate([2*cart_w + 8, 0, 0]) mirror([1, 0, 0]) { half_shell(false); battery_ribs(); }
+// Exterior down. Support the back frame and bridge above the open tray.
+translate([6,0,0]) frame(true);
+translate([w*2+42,0,0]) mirror([1,0,0]) back();
+translate([6,90,0]) tray_part(true);

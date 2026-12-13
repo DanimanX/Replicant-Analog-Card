@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Replicant Card (Rev C) - By DanimanX - PCB builder (KiCad 10 pcbnew API).
+Replicant Card (Rev D) - By DanimanX - PCB builder (KiCad 10 pcbnew API).
 
 Single source of truth for the fabricated board:
   * full netlist (every pad of every part; FPGA balls from the Quartus .pin report in hardware/fpga_pinout/)
@@ -49,7 +49,7 @@ LIB = PROJ / "replicant.pretty"
 PCB = PROJ / "replicant_card.kicad_pcb"
 PIN_REPORT = ROOT / "hardware/fpga_pinout/5CEBA5F23C8_quartus.pin"
 FAB = ROOT / "hardware/jlcpcb"
-BRAND_FILE = "ReplicantCard_RevC"
+BRAND_FILE = "ReplicantCard_RevD"
 
 MM = pcbnew.FromMM
 V = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))  # noqa: E731
@@ -77,12 +77,14 @@ for sig, ball, bank, d, st, note in PINOUT:
     if m:
         EDGE_OF[sig] = int(m.group(1))
 assert len(EDGE_OF) == 30
+for bank, pin in ((3, 6), (2, 14), (1, 22)):
+    assert all(EDGE_OF[f"cart_bank{bank}[{i}]"] == pin + i for i in range(8))
 
 # Bus order used for the translators and the series-resistor arrays
 BANK0_IN = ["cart_bank0[7]", "cart_bank0[6]", "cart_bank0[5]", "cart_bank0[4]", "cart_pin30"]
-BIDIR = {15: [f"cart_bank1[{i}]" for i in range(8)],
+BIDIR = {15: [f"cart_bank3[{i}]" for i in range(8)],
          16: [f"cart_bank2[{i}]" for i in range(8)],
-         17: [f"cart_bank3[{i}]" for i in range(8)]}
+         17: [f"cart_bank1[{i}]" for i in range(8)]}
 BUS_ORDER = BANK0_IN + BIDIR[15] + BIDIR[16] + BIDIR[17] + ["cart_pin31"]
 assert sorted(BUS_ORDER) == sorted(EDGE_OF)
 
@@ -113,11 +115,14 @@ FPGA_FIXED = {
 
 def fpga_ball_nets():
     nets = {}
+    assigned = {ball: sig for sig, ball, *_ in PINOUT}
     for line in PIN_REPORT.read_text().splitlines():
         p = [x.strip() for x in line.split(":")]
         if len(p) < 7 or not re.fullmatch(r"[A-Z]{1,2}\d{1,2}", p[1]):
             continue
         name, ball = p[0], p[1]
+        if ball in assigned:
+            assert assigned[ball] == name, (ball, assigned[ball], name)
         if name.startswith("GND"):
             net = "GND"
         elif name == "VCC":
@@ -172,7 +177,7 @@ RES = {  # value -> (mpn, lcsc)
     "47k": ("0402WGF4702TCE", "C25792"), "1k": ("0402WGF1001TCE", "C11702"),
     "1.5k": ("0402WGF1501TCE", "C25867"), "15k": ("0402WGF1502TCE", "C25756"),
     "30.1k": ("0402WGF3012TCE", "C29402"), "120k": ("0402WGF1203TCE", "C25750"),
-    "316k": ("0402WGF3163TCE", "C25777"), "3.6k": ("0402WGF3601TCE", "C25891"),
+    "316k": ("0402WGF3163TCE", "C25777"), "68k": ("CQ02WGF6802TCE", "C2759777"),
     "3.24k": ("0402WGF3241TCE", "C11457"),
 }
 CAP = {"100nF": (C0402, "CL05B104KO5NNNC", "C1525"), "10uF": (C0603, "CL10A106KP8NNNC", "C19702"),
@@ -277,10 +282,10 @@ def define_parts():
     part("U12", "VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm", "BQ24075RGTR", "BQ24075RGTR", "C15464", "T", 106.5, 153.0, 0,
          {"1": "BAT_NTC", "2": "VBAT", "3": "VBAT", "4": "GND", "5": "GND", "6": "CHG_EN1", "7": "PGOOD_N",
           "8": "GND", "9": "CHG_N", "10": "VSYS", "11": "VSYS", "12": "BQ_ILIM", "13": "VIN_MUX",
-          "15": "PGOOD_N", "16": "BQ_ISET", "17": "GND"},
+          "14": "BQ_TMR", "15": "PGOOD_N", "16": "BQ_ISET", "17": "GND"},
          "LiPo charger + power path. USB100 (slot) / USB500 (USB-C) via EN1")
     part("J4", "JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal", "BAT", "SM03B-SRSS-TB(LF)(SN)", "C160403", "T",
-         150.0, 121.8, 0, {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "1S LiPo 503035 + 10k NTC")
+         150.0, 121.8, 0, {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "1S LiPo 705068 + 10k NTC")
     part("Q1", "SOT-23", "2N7002", "2N7002", "C8545", "T", 112.8, 147.0, 0,
          {"1": "CHG_N", "2": "GND", "3": "LED_G_K"}, "green 'charged' LED driver")
     part("D5", "LED_0603_1608Metric", "RED", "KT-0603R", "C2286", "T", 149.0, 116.3, 90,
@@ -345,7 +350,7 @@ def define_parts():
     R("R22", "10k", "SENSE_1V1", "GND", near=("U11", "5"))
     for i, ball in enumerate(["B5", "B6", "B7", "A7"]):
         R(f"R{23 + i}", "1k", f"LED_S{i}", f"LED_A{i}", near=(f"D{i + 1}", "2"), note="status LED")
-    R("R27", "3.6k", "BQ_ISET", "GND", near=("U12", "16"), note="ICHG = 890/3.6k = 247 mA")
+    R("R27", "1.5k", "BQ_ISET", "GND", near=("U12", "16"), note="ICHG = 890/1.5k = 593 mA before USB and load limits")
     R("R28", "3.24k", "BQ_ILIM", "GND", near=("U12", "12"), note="ILIM (required, unused in USB100/500)")
     R("R29", "30.1k", "VBUS_USB", "MUX_PR1", near=("U6", "4"), note="USB-C select above 4.0 V")
     R("R30", "10k", "MUX_PR1", "GND", near=("U6", "4"))
@@ -421,7 +426,7 @@ def load_fp(name):
         assert fp is not None, name
         fp.SetFPID(pcbnew.LIB_ID("replicant", name))
         _FP_CACHE[name] = fp
-    return pcbnew.FOOTPRINT(_FP_CACHE[name])
+    return pcbnew.Cast_to_FOOTPRINT(_FP_CACHE[name].Duplicate(False))
 
 
 _FP_CACHE = {}
@@ -659,6 +664,7 @@ def build():
                 f.SetVisible(False)
                 f.SetLayer(pcbnew.F_Fab)
         fp.Value().SetLayer(pcbnew.F_Fab)
+        fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Reference().SetTextSize(V(0.6, 0.6))
         fp.Reference().SetTextThickness(MM(0.1))
         fp.SetPosition(V(x, y))
@@ -666,6 +672,11 @@ def build():
         board.Add(fp)
         if p["side"] == "B":
             fp.Flip(V(x, y), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        # Clear the adjacent VCART bypass capacitor while retaining the pin 1 marker.
+        if p["ref"] in ("U15", "U16", "U17"):
+            for item in fp.GraphicalItems():
+                if item.GetLayer() == pcbnew.F_SilkS and item.GetShape() == pcbnew.SHAPE_T_POLY:
+                    item.Move(V(-0.55, 0))
         used = set()
         for pad in fp.Pads():
             nm = pad.GetNumber()
@@ -821,6 +832,12 @@ def build():
             ol.Append(MM(x), MM(y))
         board.Add(k)
 
+    # Rev D local placement after the deterministic Rev C fan-out used by the SES.
+    fps["C66"].SetPosition(V(109.32, 149.9))
+    R("R36", "68k", "BQ_TMR", "GND", x=107.36, y=149.81, rot=90,
+      note="BQ24075 fast-charge safety timer 9.07 h nominal")
+    place(PARTS[-1], PARTS[-1]["x"], PARTS[-1]["y"])
+
     # unconnected pads must have no net; give every used net to the board
     PCB.parent.mkdir(parents=True, exist_ok=True)
     pcbnew.SaveBoard(str(PCB), board)
@@ -852,9 +869,9 @@ def write_project():
                     "solder_mask_to_copper_clearance": 0.0,
                 },
                 "rule_severities": {"lib_footprint_issues": "ignore", "lib_footprint_mismatch": "ignore",
-                                    "silk_overlap": "ignore", "silk_over_copper": "ignore",
-                                    "silk_edge_clearance": "ignore", "text_height": "ignore",
-                                    "text_thickness": "ignore", "footprint_type_mismatch": "ignore"},
+                                    "silk_overlap": "warning", "silk_over_copper": "warning",
+                                    "silk_edge_clearance": "warning", "text_height": "warning",
+                                    "text_thickness": "warning", "footprint_type_mismatch": "ignore"},
                 "track_widths": [0.0, 0.1, 0.25, 0.5],
                 "via_dimensions": [{"diameter": 0.0, "drill": 0.0}, {"diameter": 0.4, "drill": 0.2},
                                    {"diameter": 0.6, "drill": 0.3}],
@@ -899,11 +916,11 @@ def fab():
     FAB.mkdir(parents=True, exist_ok=True)
     rpt = FAB / "drc_report.json"
     subprocess.run(["kicad-cli", "pcb", "drc", "--refill-zones", "--save-board", "--format", "json",
-                    "--severity-error", "-o", str(rpt), str(PCB)], check=True)
+                    "-o", str(rpt), str(PCB)], check=True)
     drc = json.loads(rpt.read_text())
-    errs = [v for v in drc.get("violations", []) if v.get("severity") == "error"]
-    unconn = drc.get("unconnected_items", [])
-    print(f"[DRC] errors={len(errs)} unconnected={len(unconn)}")
+    errs = drc["violations"]
+    unconn = drc["unconnected_items"]
+    print(f"[DRC] violations={len(errs)} unconnected={len(unconn)}")
     if errs or unconn:
         for v in errs[:20]:
             print("   ", v["type"], v["description"], [i.get("description") for i in v.get("items", [])][:2])
@@ -916,7 +933,7 @@ def fab():
     subprocess.run(["kicad-cli", "pcb", "export", "gerbers", "--layers", layers, "--subtract-soldermask",
                     "--no-protel-ext", "--use-drill-file-origin", "-o", str(gdir) + "/", str(PCB)], check=True)
     subprocess.run(["kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
-                    "--excellon-units", "mm", "--drill-origin", "plot", "--generate-map", "--map-format", "gerberx2", "-o", str(gdir) + "/",
+                    "--excellon-units", "mm", "--drill-origin", "plot", "-o", str(gdir) + "/",
                     str(PCB)], check=True)
     zpath = FAB / f"{BRAND_FILE}_gerbers.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -939,12 +956,12 @@ def fab():
         groups.setdefault(key, []).append(ref)
     nat = lambda r: (re.sub(r"\d+", "", r), int(re.sub(r"\D", "", r) or 0))  # noqa: E731
     with (FAB / "cpl_jlcpcb.csv").open("w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for r in sorted(rows, key=lambda r: nat(r[0])):
             w.writerow(r)
     with (FAB / "bom_jlcpcb.csv").open("w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Comment", "Designator", "Footprint", "Manufacturer Part", "LCSC Part #", "Qty"])
         for (val, fpn, mpn, lcsc), refs in sorted(groups.items(), key=lambda kv: nat(sorted(kv[1], key=nat)[0])):
             refs = sorted(refs, key=nat)
@@ -992,9 +1009,9 @@ def export_dsn(out):
     os._exit(0)   # skip pcbnew teardown (removed items can crash the SWIG destructor)
 
 
-BRAND_SILK = [("REPLICANT CARD  Rev C", 1.3, (137.5, 165.6), pcbnew.F_SilkS),
+BRAND_SILK = [("REPLICANT CARD  Rev D", 1.3, (137.5, 165.6), pcbnew.F_SilkS),
               ("By DanimanX", 1.0, (137.5, 167.6), pcbnew.F_SilkS),
-              ("REPLICANT CARD Rev C - By DanimanX", 0.9, (137.6, 166.6), pcbnew.B_SilkS)]
+              ("REPLICANT CARD Rev D - By DanimanX", 0.9, (137.6, 166.6), pcbnew.B_SilkS)]
 
 
 def add_branding(board):

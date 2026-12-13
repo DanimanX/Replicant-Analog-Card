@@ -1,6 +1,7 @@
 # Replicant Card (By DanimanX) — Locked FBGA-484 Pinout (5CEBA5F23C8 / 5CEBA7F23C8)
 # Locked pin assignments used by the Replicant Card PCB (tools/build_card_pcb.py) from verified Quartus Prime 25.1 .pin database
 #
+# Rev D: AD0..7 on pins 6..13 use bank3, A16..23 on pins 22..29 use bank1.
 # Bank Partitioning (Top-view FBGA-484 orientation aligned to Cartridge PCB):
 #   - Bank 4A (+ N16 CLK in 5B) : South Edge -> 30-Pin Analogue Pocket Cartridge Connector
 #   - Bank 7A                   : North/East -> 128 MB Dual SDR SDRAM + 50 MHz TCXO (H13)
@@ -81,45 +82,45 @@ set_location_assignment PIN_T14 -to cart_pin31
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_pin31
 set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_pin31
 
-# Pocket Pin 6:  PKT_HDR[0] (Bank 4A)
-set_location_assignment PIN_U13 -to cart_bank1[0]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[0]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[0]
+# Pocket Pin 6:  BUS_DATA[0] (Bank 4A)
+set_location_assignment PIN_U13 -to cart_bank3[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[0]
 
-# Pocket Pin 7:  PKT_HDR[1] (Bank 4A)
-set_location_assignment PIN_U15 -to cart_bank1[1]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[1]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[1]
+# Pocket Pin 7:  BUS_DATA[1] (Bank 4A)
+set_location_assignment PIN_U15 -to cart_bank3[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[1]
 
-# Pocket Pin 8:  PKT_HDR[2] (Bank 4A)
-set_location_assignment PIN_U16 -to cart_bank1[2]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[2]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[2]
+# Pocket Pin 8:  BUS_DATA[2] (Bank 4A)
+set_location_assignment PIN_U16 -to cart_bank3[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[2]
 
-# Pocket Pin 9:  PKT_HDR[3] (Bank 4A)
-set_location_assignment PIN_U17 -to cart_bank1[3]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[3]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[3]
+# Pocket Pin 9:  BUS_DATA[3] (Bank 4A)
+set_location_assignment PIN_U17 -to cart_bank3[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[3]
 
-# Pocket Pin 10: PKT_HDR[4] (Bank 4A)
-set_location_assignment PIN_V13 -to cart_bank1[4]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[4]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[4]
+# Pocket Pin 10: BUS_DATA[4] (Bank 4A)
+set_location_assignment PIN_V13 -to cart_bank3[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[4]
 
-# Pocket Pin 11: PKT_HDR[5] (Bank 4A)
-set_location_assignment PIN_V14 -to cart_bank1[5]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[5]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[5]
+# Pocket Pin 11: BUS_DATA[5] (Bank 4A)
+set_location_assignment PIN_V14 -to cart_bank3[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[5]
 
-# Pocket Pin 12: PKT_HDR[6] (Bank 4A)
-set_location_assignment PIN_V15 -to cart_bank1[6]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[6]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[6]
+# Pocket Pin 12: BUS_DATA[6] (Bank 4A)
+set_location_assignment PIN_V15 -to cart_bank3[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[6]
 
-# Pocket Pin 13: PKT_HDR[7] (Bank 4A)
-set_location_assignment PIN_V16 -to cart_bank1[7]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[7]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[7]
+# Pocket Pin 13: BUS_DATA[7] (Bank 4A)
+set_location_assignment PIN_V16 -to cart_bank3[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[7]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[7]
 
 # Pocket Pin 14: BUS_DATA[8] (Bank 4A)
 set_location_assignment PIN_W16 -to cart_bank2[0]
@@ -161,45 +162,45 @@ set_location_assignment PIN_AA15 -to cart_bank2[7]
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank2[7]
 set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank2[7]
 
-# Pocket Pin 22: BUS_DATA[0] (Bank 4A)
-set_location_assignment PIN_AA17 -to cart_bank3[0]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[0]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[0]
+# Pocket Pin 22: PKT_HDR[0] (Bank 4A)
+set_location_assignment PIN_AA17 -to cart_bank1[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[0]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[0]
 
-# Pocket Pin 23: BUS_DATA[1] (Bank 4A)
-set_location_assignment PIN_AA18 -to cart_bank3[1]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[1]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[1]
+# Pocket Pin 23: PKT_HDR[1] (Bank 4A)
+set_location_assignment PIN_AA18 -to cart_bank1[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[1]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[1]
 
-# Pocket Pin 24: BUS_DATA[2] (Bank 4A)
-set_location_assignment PIN_AA19 -to cart_bank3[2]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[2]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[2]
+# Pocket Pin 24: PKT_HDR[2] (Bank 4A)
+set_location_assignment PIN_AA19 -to cart_bank1[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[2]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[2]
 
-# Pocket Pin 25: BUS_DATA[3] (Bank 4A)
-set_location_assignment PIN_AA20 -to cart_bank3[3]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[3]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[3]
+# Pocket Pin 25: PKT_HDR[3] (Bank 4A)
+set_location_assignment PIN_AA20 -to cart_bank1[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[3]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[3]
 
-# Pocket Pin 26: BUS_DATA[4] (Bank 4A)
-set_location_assignment PIN_AB17 -to cart_bank3[4]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[4]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[4]
+# Pocket Pin 26: PKT_HDR[4] (Bank 4A)
+set_location_assignment PIN_AB17 -to cart_bank1[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[4]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[4]
 
-# Pocket Pin 27: BUS_DATA[5] (Bank 4A)
-set_location_assignment PIN_AB18 -to cart_bank3[5]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[5]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[5]
+# Pocket Pin 27: PKT_HDR[5] (Bank 4A)
+set_location_assignment PIN_AB18 -to cart_bank1[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[5]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[5]
 
-# Pocket Pin 28: BUS_DATA[6] (Bank 4A)
-set_location_assignment PIN_AB20 -to cart_bank3[6]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[6]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[6]
+# Pocket Pin 28: PKT_HDR[6] (Bank 4A)
+set_location_assignment PIN_AB20 -to cart_bank1[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[6]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[6]
 
-# Pocket Pin 29: BUS_DATA[7] (Bank 4A)
-set_location_assignment PIN_AB21 -to cart_bank3[7]
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank3[7]
-set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank3[7]
+# Pocket Pin 29: PKT_HDR[7] (Bank 4A)
+set_location_assignment PIN_AB21 -to cart_bank1[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to cart_bank1[7]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "4MA" -to cart_bank1[7]
 
 # SDRAM CLK 100 MHz (+180 deg, length-matched) (Bank 7A)
 set_location_assignment PIN_E19 -to sdram_clk
