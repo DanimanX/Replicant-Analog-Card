@@ -27,7 +27,9 @@ def net(ref, pad):
     return parts[ref].FindPadByNumber(str(pad)).GetNetname()
 
 
-assert [net("J4", n) for n in range(1, 4)] == ["VBAT", "BAT_NTC", "GND"]
+assert str(parts["J4"].GetFPID().GetLibItemName()).startswith("JST_PH_S2B-PH-SM4-TB")
+assert [net("J4", n) for n in (1, 2)] == ["VBAT", "GND"]      # PH2.0: 1 = +, 2 = -
+assert [net("RT1", n) for n in (1, 2)] == ["BAT_NTC", "GND"]  # on-board TS thermistor
 assert net("U12", 1) == "BAT_NTC"
 for ref, pin, value, signal in (("R27", 16, "1.5k", "BQ_ISET"), ("R36", 14, "68k", "BQ_TMR")):
     assert parts[ref].GetValue() == value

@@ -229,7 +229,7 @@ def define_parts():
          {"1": "AS_NCS", "2": "AS_DATA1", "3": "AS_DATA2", "4": "GND", "5": "AS_DATA0", "6": "AS_DCLK",
           "7": "AS_DATA3", "8": "+3V3"}, "64 Mbit ASx4 configuration flash")
     part("Y1", "Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm", "50MHz", "ASE-50.000MHZ-LC-T", "C596955", "T",
-         143.5, 121.0, 0, {"1": "+3V3", "2": "GND", "3": "CLK_50M", "4": "+3V3"}, "50 MHz CMOS oscillator -> H13")
+         144.5, 132.0, 0, {"1": "+3V3", "2": "GND", "3": "CLK_50M", "4": "+3V3"}, "50 MHz CMOS oscillator -> H13")
     part("J3", "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical", "TC2050-NL", "DNP", "", "B", 117.5, 166.6, 0,
          {"1": "JTAG_TCK", "2": "GND", "3": "JTAG_TDO", "4": "+3V3", "5": "JTAG_TMS", "9": "JTAG_TDI",
           "10": "GND"}, "USB-Blaster 10-pin pogo footprint (DNP)")
@@ -284,13 +284,16 @@ def define_parts():
           "8": "GND", "9": "CHG_N", "10": "VSYS", "11": "VSYS", "12": "BQ_ILIM", "13": "VIN_MUX",
           "14": "BQ_TMR", "15": "PGOOD_N", "16": "BQ_ISET", "17": "GND"},
          "LiPo charger + power path. USB100 (slot) / USB500 (USB-C) via EN1")
-    part("J4", "JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal", "BAT", "SM03B-SRSS-TB(LF)(SN)", "C160403", "T",
-         150.0, 121.8, 0, {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "1S LiPo 505068 via PH2 adapter + external 10k NTC")
+    # The 505068 lead plugs in directly. The opening faces the upper board edge; pad 1 = +, pad 2 = -.
+    part("J4", "JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal", "BAT", "S2B-PH-SM4-TB(LF)(SN)", "C295747", "T",
+         149.0, 121.2, 180, {"1": "VBAT", "2": "GND", "MP": "GND"}, "1S LiPo 505068, JST PH 2.0 2P: 1 = VBAT (+), 2 = GND (-)")
+    part("RT1", R0402, "10k NTC", "NCP15XH103F03RC", "C77130", "T", 143.2, 121.0, 90,
+         {"1": "BAT_NTC", "2": "GND"}, "BQ24075 TS: 10k B3380 NTC beside J4 (board temperature, not the cell surface)")
     part("Q1", "SOT-23", "2N7002", "2N7002", "C8545", "T", 112.8, 147.0, 0,
          {"1": "CHG_N", "2": "GND", "3": "LED_G_K"}, "green 'charged' LED driver")
-    part("D5", "LED_0603_1608Metric", "RED", "KT-0603R", "C2286", "T", 149.0, 116.3, 90,
+    part("D5", "LED_0603_1608Metric", "RED", "KT-0603R", "C2286", "T", 155.4, 115.9, 0,
          {"1": "CHG_N", "2": "LED_R_A"}, "red = charging")
-    part("D6", "LED_0603_1608Metric", "GREEN", "KT-0603G", "C12624", "T", 151.0, 116.3, 90,
+    part("D6", "LED_0603_1608Metric", "GREEN", "KT-0603G", "C12624", "T", 155.4, 114.0, 0,
          {"1": "LED_G_K", "2": "LED_G_A"}, "green = charge complete (input present)")
     part("J2", "USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", "USB-C", "USB4125-GF-A", "C3151650", "T",
          154.1, 131.8, 90, {"A9": "VBUS_USB", "B9": "VBUS_USB", "A12": "GND", "B12": "GND", "SH": "GND",
@@ -357,8 +360,8 @@ def define_parts():
     R("R31", "100k", "CHG_EN1", "VIN_MUX", near=("U6", "8"), note="ST pull-up -> EN1 (USB500 on USB-C)")
     R("R32", "100k", "PGOOD_N", "VBAT", near=("U12", "15"), note="SYSOFF: off when no input")
     R("R33", "100k", "CHG_N", "VSYS", near=("Q1", "1"), note="Q1 gate pull-up")
-    R("R34", "1.5k", "VSYS", "LED_R_A", near=("D5", "2"), note="red LED ~2 mA")
-    R("R35", "1.5k", "VSYS", "LED_G_A", near=("D6", "2"), note="green LED ~1.3 mA")
+    R("R34", "1.5k", "VSYS", "LED_R_A", x=152.75, y=114.9, rot=90, note="red LED ~2 mA")
+    R("R35", "1.5k", "VSYS", "LED_G_A", x=152.75, y=112.9, rot=90, note="green LED ~1.3 mA")
 
     # decoupling
     n = 1
@@ -1011,7 +1014,9 @@ def export_dsn(out):
 
 BRAND_SILK = [("REPLICANT CARD  Rev D", 1.3, (137.5, 165.6), pcbnew.F_SilkS),
               ("By DanimanX", 1.0, (137.5, 167.6), pcbnew.F_SilkS),
-              ("REPLICANT CARD Rev D - By DanimanX", 0.9, (137.6, 166.6), pcbnew.B_SilkS)]
+              ("REPLICANT CARD Rev D - By DanimanX", 0.9, (137.6, 166.6), pcbnew.B_SilkS),
+              ("+", 0.8, (151.6, 125.5), pcbnew.F_SilkS),     # J4 pad 1, VBAT
+              ("-", 0.8, (146.4, 125.5), pcbnew.F_SilkS)]     # J4 pad 2, GND
 
 
 def add_branding(board):

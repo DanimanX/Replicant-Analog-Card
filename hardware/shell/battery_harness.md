@@ -1,50 +1,39 @@
-# 505068 battery harness · Rev D
+# 505068 battery connection · Rev D
 
-This is a separate cable assembly. Keep the battery's original plug intact. The
-[listing](https://es.aliexpress.com/item/1005005989209697.html) describes a two-pin
-PH2.0 lead. Confirm the actual sample mates and verify its polarity by measurement
-before ordering the harness. There is no assumed PH pin polarity.
+The pack's original two-wire [PH 2.0 mm](https://www.jst.com/wp-content/uploads/2021/09/ePH.pdf)
+plug mates directly with J4 on the PCB, a JST S2B-PH-SM4-TB side-entry header. No adapter or
+separate harness is needed. The [listing](https://es.aliexpress.com/item/1005005989209697.html)
+describes the PH2.0 two-pin lead: red is positive, black is negative. Before ordering, confirm that
+the actual sample uses a PHR-2 housing.
 
-## Supplier specification
+| J4 contact | Silkscreen | Lead |
+|---|---|---|
+| 1 | `+` | Red, protected pack positive (VBAT) |
+| 2 | `-` | Black, protected pack negative (GND) |
 
-| Quantity | Part |
-|---|---|
-| 1 | Fully insulated inline mate for the pack's [PH 2.0 mm](https://www.jst.com/wp-content/uploads/2021/09/ePH.pdf) two-contact housing, with strain relief |
-| 1 | [JST SHR-03V-S-B](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf) with three compatible pre-crimped leads for J4 |
-| 1 | [SEMITEC 103JT](https://www.semitec-global.com/products/thermistor_jt/) insulated film thermistor, 10 kΩ at 25 °C, B = 3435 K, subject to cutoff qualification |
-| 1 | Insulated return splice, abrasion protection and pack-approved electrically insulating sensor attachment |
+PH2.0 polarity is not standardized between vendors. Measure the unplugged pack and check which
+J4 contact each lead reaches before the first connection. If they are reversed, re-pin the PHR-2
+housing with a contact extraction tool. Do not cut and splice the leads. The protection circuit must
+be part of the pack.
 
-| Harness connection | J4 contact |
-|---|---|
-| Measured protected pack positive | 1 (VBAT) |
-| First thermistor terminal | 2 (BAT_NTC) |
-| Measured protected pack negative and second thermistor terminal | 3 (GND) |
+## Temperature sensing
 
-Use a supplier-made harness with one conductor per crimp. Place the return splice
-off the pouch. Check current ratings at the actual wire gauge. The protection
-circuit must be part of the pack. A bare board header with exposed leads is
-unsuitable as an inline connector.
+The pack has no thermistor lead. RT1, a 10 kΩ NTC next to J4, drives the BQ24075 TS input. It
+measures board temperature near the connector, not the cell surface. The pack's protection circuit
+remains the primary safeguard. No sensor is attached to the pouch.
 
-## Mechanical envelope
+## Routing
 
-The end rail has a 34.5 × 12.3 × 7.5 mm internal envelope with clipped corners.
-Reserve space for bends and insulation. Trial-fit the harness and determine lead
-lengths with a dummy pack before ordering a batch. Feed the battery plug through
-the 8 × 7 mm opening, with its exit at the upper edge of the tray. Route the flat
-sensor through the adjacent 6 × 7 mm opening. The J4 leads leave through the
-6 mm channel toward the PCB. Secure the insulated connection inside the end rail.
-
-Use the sensor on the broad face of the pouch with the pack supplier's approved
-attachment. The nominal 1.5 mm spare depth must accommodate the sensor, attachment,
-production tolerances and cell expansion. Do not close the lid under pressure.
+J4 opens toward the upper board edge. Feed the plug from the tray through the 8 × 7 mm opening into
+the end rail. Then pass it through the 8 × 6 mm channel and over the upper SDRAM, and plug it into J4.
+Leave slack in the end rail and avoid sharp bends at the plug. The lead must not cross the
+reset button or the USB-C receptacle. Trial-fit the lead length with a dummy pack. Do not close the
+lid under pressure.
 
 ## Acceptance before use
 
-1. With the harness disconnected, verify continuity, isolation between power
-   conductors and about 10 kΩ from J4 contacts 2 to 3 at 25 °C.
-2. Verify the actual pack protection, permitted charge voltage/current, temperature
-   limits and polarity. Check the assembled harness output before mating J4.
-3. Qualify the hot and cold inhibit thresholds against the pack limits using
-   the [BQ24075 specifications](https://www.ti.com/lit/ds/symlink/bq24075.pdf).
-   Include sensor tolerances and thermal lag. Keep TS connected to the sensor.
-   A two-wire adapter alone does not supply the temperature signal.
+1. With the pack unplugged, verify the open-circuit voltage and the lead polarity at the PHR-2 plug.
+2. Verify the actual pack protection, permitted charge voltage/current and temperature limits.
+3. On the unpowered board, measure about 10 kΩ between U12 TS (pin 1) and GND at 25 °C.
+4. Qualify the hot and cold charge inhibit against the pack limits using the
+   [BQ24075 specifications](https://www.ti.com/lit/ds/symlink/bq24075.pdf).

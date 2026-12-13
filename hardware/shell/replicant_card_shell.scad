@@ -66,6 +66,9 @@ module frame(front) {
             }
             // Status light exits sideways below the opaque battery floor.
             translate([w-2,59,depth-4.6]) cube([9,4.8,4.2]);
+            // Open the floor over the 5.5 mm PH2.0 header and mated plug.
+            // The tray wall beneath still covers the pouch.
+            translate([43.5,50.5,-0.2]) cube([11.5,14,wall+0.3]);
         }
         translate([3.5,-1,z+wall]) cube([w-7,14,seam]);
         translate([w-2,39.9,front ? depth-0.7 : depth-3.95]) cube([10,10.6,5]);
@@ -83,8 +86,8 @@ module frame(front) {
         }
         // Hollow the end rail between screw columns.
         translate([13,80.5,wall]) panel(w-26,top-83,depth,2.5);
-        // Route the three insulated J4 leads out of the end rail above the PCB.
-        if (!front) translate([39,76.5,wall]) cube([6,6,depth]);
+        // Pass the PH2.0 plug and lead from the end rail to J4 above the PCB.
+        if (!front) translate([37,76.5,wall]) cube([8,6,depth]);
         holes(frame_screws,depth,front ? 2.4 : 1.7);
     }
     for (x=[1.2,w-2.2],y=[16,31])
@@ -100,12 +103,8 @@ module back() {
         translate([(w-pack.x)/2-gap,y0+wall,-0.1])
             cube([pack.x+2*gap,pack.y+2*gap,tray.z-wall+0.1]);
         translate([x0,y0,0]) holes(lid_screws,7,1.7);
-        // PH2 plug and flat sensor exits into the isolated end rail.
-        // Keep the insulated inline connection away from the pouch and PCB.
-        for (slot=[[16,8],[30,6]]) {
-            translate([slot.x,83,tray.z-wall-0.1])
-                panel(slot.y,7,2*wall+0.2,0.7);
-        }
+        // PH2.0 plug exit into the end rail. The pack lead plugs directly into J4.
+        translate([16,83,tray.z-wall-0.1]) panel(8,7,2*wall+0.2,0.7);
     }
 }
 

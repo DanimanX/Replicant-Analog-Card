@@ -8,7 +8,7 @@ An open-hardware **Intel Cyclone V compute card for the Analogue Pocket cartridg
 FPGA, 128 MB of SDRAM, a microSD boot slot and a LiPo power path. The repository includes JLCPCB files:
 Gerbers, drill files, BOM and pick-and-place.
 
-> **Rev D prototype.** Order the [six-layer PCB and assembly files](hardware/jlcpcb/) with resin-filled, copper-capped vias and ENIG. Use the [Rev D pinout](hardware/fpga_pinout/replicant_card_pinout.tcl) and a [505068 with PH2 adapter and external temperature sensor](docs/HARDWARE.md#505068-integration). Verify pack protection and polarity before connection. Physical validation is pending.
+> **Rev D prototype.** Order the [six-layer PCB and assembly files](hardware/jlcpcb/) with resin-filled, copper-capped vias and ENIG. Use the [Rev D pinout](hardware/fpga_pinout/replicant_card_pinout.tcl) and a [505068 that plugs its PH2.0 lead straight into J4](docs/HARDWARE.md#505068-integration). Verify pack protection and polarity before connection. Physical validation is pending.
 
 <p align="center">
   <img src="docs/media/replicant_card_case.png" alt="Rev D compact shell with chamfered lid, recessed R and cyan accents" width="640">
@@ -43,7 +43,7 @@ Gerbers, drill files, BOM and pick-and-place.
 | Storage | microSD (SPI) on the left edge |
 | Pocket interface | 32 ENIG gold fingers, 30 signals through **SN74LVC8T245 / LVC1T45 level translators** (safe in the Pocket's 3.3 V and 5 V cartridge modes) |
 | Power | TPS2552 eFuse → TPS2116 USB-C/slot priority mux → **BQ24075 charger + power path** → 1.1 V / 2.5 V bucks + 3.3 V buck-boost |
-| Battery | 1S 505068, 68 × 50 × 5 mm nominal, PH2.0 2P to J4 through an insulated adapter with external 10 kΩ NTC |
+| Battery | 1S 505068, 68 × 50 × 5 mm nominal, PH2.0 2P plugged directly into J4 (1 = +, 2 = −); on-board 10 kΩ NTC on TS |
 | Battery LEDs | Red indicates charging and green indicates idle or complete. A right-side window is provided for both LEDs. |
 | PCB | 6 layers, 1.0 mm, ENIG, 57.5 × 76 mm, fully routed, KiCad DRC: 0 errors / 0 unconnected |
 | Enclosure | Three-piece OpenSCAD shell with beveled lid, engraved monogram and integrated fasteners |

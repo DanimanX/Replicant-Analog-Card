@@ -20,7 +20,7 @@ flowchart LR
     P1 --> U7["U7 TPS2552 eFuse"] --> U6["U6 TPS2116 priority mux"]
     USBC --> U6
     U6 -->|VIN_MUX| U12["U12 BQ24075 charger + power path"]
-    BAT["505068 PH2 → adapter + external 10k NTC → J4"] <--> U12
+    BAT["505068 PH2.0 2P → J4 (RT1 10k NTC on board)"] <--> U12
     U12 -->|VSYS 3.0-5.5 V| U8["U8 TLV62569 1.1 V"] & U9["U9 TLV62569 2.5 V"] & U10["U10 TPS63001 3.3 V buck-boost"]
     U12 --> LEDS["D5 red: charging / D6 green: charged"]
     PBUS <--> LVL["U14-U17 SN74LVC8T245 + U18 SN74LVC1T45<br/>A side = cart VCC, B side = 3.3 V"]
@@ -89,7 +89,7 @@ The Pocket slot cannot supply this on its own, so the card carries a LiPo.
    - R28 = 3.24 kΩ stays on ILIM because the pin must not float.
 4. **Battery supplement.** When the load exceeds the input limit, the BQ24075 tops up VSYS from the battery.
 5. **Charging.** R27 = 1.5 kΩ programs about 593 mA before input, load and thermal limits.
-   R36 = 68 kΩ sets the safety timers. The pack thermistor drives TS. See the integration notes below.
+   R36 = 68 kΩ sets the safety timers. RT1, an on-board 10 kΩ NTC beside J4, drives TS. See the integration notes below.
 6. **Auto-off.** `PGOOD` drives `SYSOFF` (R32 pull-up to VBAT). With no slot or USB-C power, the battery is
    disconnected from the system and the card turns off with the Pocket.
 7. **Rails.**
@@ -119,7 +119,8 @@ The Pocket slot cannot supply this on its own, so the card carries a LiPo.
 - **Red:** VSYS → R34 1.5k → D5 → `CHG` (open drain, low while charging).
 - **Green:** VSYS → R35 1.5k → D6 → Q1 2N7002. Q1's gate is on `CHG` with an R33 pull-up, so green lights exactly
   when `CHG` is released.
-- D5 and D6 share a 4.8 × 4.2 mm side opening above the reset access. Check off-axis visibility on the first print.
+- D5 and D6 sit at the right board edge, inside the 4.8 × 4.2 mm side opening above the reset access. Check
+  off-axis visibility on the first print.
 
 #### 505068 integration
 
@@ -131,21 +132,25 @@ charge current, full-charge voltage, temperature range or polarity of this varia
 Before connection, verify a protected 1S pack suitable for 4.2 V charging and
 the limits below. Do not use the capacity range of the whole listing for runtime.
 
-The two-wire lead needs the [separate harness](../hardware/shell/battery_harness.md).
-A flat thermistor senses the pack surface. The adapter presents three signals to J4.
+The pack's own PH2.0 plug mates directly with J4, a JST S2B-PH-SM4-TB side-entry header (LCSC C295747,
+2 A). J4 faces the upper board edge. See the [battery routing notes](../hardware/shell/battery_harness.md).
 
-| J4 contact | Function |
-|---|---|
-| 1 | Protected battery positive, VBAT |
-| 2 | TS, 10 kΩ NTC referenced to pin 3 |
-| 3 | Protected battery return, GND |
+| J4 contact | Silkscreen | Function |
+|---|---|---|
+| 1 | `+` | Protected battery positive, VBAT (red lead) |
+| 2 | `-` | Protected battery return, GND (black lead) |
 
-Check polarity by pin number before connection. Do not bypass TS. The
-[TI BQ24075 datasheet](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
-describes timer scaling and temperature sensing. The harness specifies a 103JT film sensor.
-Verify the actual inhibit thresholds including tolerances and thermal lag against
-the selected cell limits before charging. Confirm the cell, connector and harness current ratings
-against measured startup, discharge and charging currents.
+PH2.0 lead polarity is not standardized between pack vendors. Before the first connection, measure the
+unplugged pack: the red lead must be positive and must reach the J4 `+` contact. If it does not, re-pin the
+plug housing. Do not reverse the wires at the header. Reverse polarity on VBAT damages U12.
+
+The pack has no thermistor lead. RT1 is a Murata NCP15XH103F03RC 10 kΩ NTC (B = 3380 K) on TS. It sits beside
+J4 and measures board temperature near the connector, not the cell surface. The BQ24075 inhibits charging
+outside about 0–50 °C at RT1. The cell can be warmer than the board, so the pack's protection circuit remains
+the primary safeguard. Do not replace RT1 with a fixed resistor. The
+[TI BQ24075 datasheet](https://www.ti.com/lit/ds/symlink/bq24075.pdf) describes timer scaling and temperature
+sensing. Verify the actual inhibit behavior and the pack's charge-temperature limits before release.
+Confirm the cell and connector current ratings against measured startup, discharge and charging currents.
 
 R36 programs 10 × 68 × 48 s = 9.07 h nominal fast-charge time (6.73–11.45 h
 including 1% resistor and timer factor tolerances). Precharge gets one tenth of this.
@@ -186,13 +191,13 @@ behavior and hot/cold inhibition before release. Estimated runtime assumes a ful
 
 | Layer | Segments | Length |
 |---|---:|---:|
-| F.Cu | 1,633 | 2,092 mm |
-| In2.Cu | 223 | 689 mm |
-| In3.Cu | 228 | 925 mm |
-| B.Cu | 668 | 1,120 mm |
-| **Total** | **2,752** | **4.83 m** |
+| F.Cu | 1,665 | 2,100 mm |
+| In2.Cu | 222 | 666 mm |
+| In3.Cu | 245 | 945 mm |
+| B.Cu | 685 | 1,122 mm |
+| **Total** | **2,817** | **4.83 m** |
 
-- **Vias:** 809 in total: 796 at 0.4/0.2 mm and 13 at 0.6/0.3 mm.
+- **Vias:** 823 in total: 810 at 0.4/0.2 mm and 13 at 0.6/0.3 mm.
 - **DRC:** The KiCad 10.0.9 error and warning report shows **0 errors and 0 unconnected items**. The report is in
   [`hardware/jlcpcb/drc_report.json`](../hardware/jlcpcb/drc_report.json).
 
@@ -213,8 +218,9 @@ Dangling stubs left by incremental re-routing are removed automatically.
 - The lower section is 60.5 × 7.8 mm. The tray starts at y = 40.5 mm, 1.5 mm above the nominal
   Pocket lip. The shell measures 81.6 × 95.3 × 20.9 mm excluding screw heads. The tray cavity is 69.6 × 51.6 × 6.5 mm.
   The bay sits 23.5 mm lower than the first Rev D version. The thinner pack reduces total
-  depth by 2 mm. The tray floor separates the pack from the electronics, with two
-  lead openings over the end rail beyond the PCB.
+  depth by 2 mm. The tray floor separates the pack from the electronics, with one
+  lead opening over the end rail beyond the PCB. The rear frame floor is open over J4 because
+  the PH2.0 header is 5.5 mm tall. The tray wall still covers the pouch there.
 - Print the lid with its flat inner surface on the bed. For the finish shown in the render,
   use dark graphite for the frame, slate blue for the lid, cyan paint in the recessed R
   and narrow bars, white in the wordmark and charcoal in the diagonal grip channels.
@@ -222,8 +228,8 @@ Dangling stubs left by incremental re-routing are removed automatically.
 - Dry-fit the PCB on the four ledges with the flash facing the engraved front. Check
   insertion depth, 5 V switch, USB-C seating, reset, microSD access and LED visibility.
   Use four M2 × 8 mm plastic thread-forming screws from the front, outside the board.
-- Dry-fit the 8 × 7 mm plug opening and 6 × 7 mm sensor opening using a dummy pack.
-  Check the insulated harness route and strain relief before closing the frame.
+- Dry-fit the 8 × 7 mm plug opening and the 8 × 6 mm channel to J4 using a dummy pack.
+  Check the lead route, slack and plug seating before closing the frame.
   Secure the external lid with four M2 × 8 mm thread-forming screws with heads under 4.4 mm diameter. Keep the pack free of
   compression. Verify the assembly and thermal behavior with the specified pack on a prototype.
 
@@ -263,7 +269,7 @@ For assembly, use `bom_jlcpcb.csv` and `cpl_jlcpcb.csv` (origin = lower-left boa
 | FPGA | | 82–137 |
 | 2 × SDRAM | | 38–46 |
 | Everything else on the BOM | | 15–20 |
-| LiPo with NTC, fasteners, printed shell | | 8–15 |
+| LiPo, fasteners, printed shell | | 8–15 |
 | **Total** | **≈ 400–630** | **≈ 200–315** |
 
 The FPGA is about half the cost of a card. With 5 assembled cards the fixed fees are spread out, so the price drops to
