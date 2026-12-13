@@ -163,7 +163,8 @@ behavior and hot/cold inhibition before release. Estimated runtime assumes a ful
   1k pull-down on TCK.
 - **Clock:** Y1 50 MHz CMOS oscillator to ball H13.
 - **SDRAM:** two 512 Mbit x16 SDR SDRAMs on a shared bus. U5 inverts CS for chip 1. DQML/DQMH share the A11/A12
-  nets, matching the `m2_sdram` `DUAL=1` controller.
+  nets. Both `DUAL=1` and `MASK_ON_A=1` are required. See the
+  [Model 2A bring-up profile](../hardware/fpga_pinout/bringup/) for capture depth and timing.
 - **microSD:** SPI mode, 47k pull-ups on CMD, DAT0, DAT1 and DAT2.
 
 ## 5. PCB
@@ -287,7 +288,11 @@ roughly US$170–230 each. Get the exact figure from the JLCPCB quote.
   frame and front found no penetration at nominal alignment after adding the U4 recess.
   U12 and Y1 lacked exact STEP files. The check excludes tolerances, plug insertion,
   fasteners, cable bends and real Pocket fit.
-- **FPGA check.** Quartus Prime Lite 25.1 compiled the Model 2A cartridge from
+- **First-article profile.** The [80 MHz Model 2A build](../hardware/fpga_pinout/bringup/)
+  passed all 40 SDRAM checks under the stated external delay assumptions. The minimum
+  SDRAM margin was +0.676 ns. The whole design still has 29 input and 31 output ports
+  without external delay constraints, including the Pocket bus and microSD.
+- **Original 100 MHz FPGA check.** Quartus Prime Lite 25.1 compiled the Model 2A cartridge from
   [DeadOrPocket 0560138](https://github.com/DanimanX/DeadOrPocket/tree/0560138/src/cart_fpga)
   with the Rev D Tcl and 5CEBA5F23C8 target. The fitter used 24,316 ALMs and 77 pins.
   The run returned zero errors and 5,959 warnings (5,816 truncation warnings and four
@@ -297,12 +302,15 @@ roughly US$170–230 each. Get the exact figure from the JLCPCB quote.
 
 - **Not yet built.** The board is DRC-clean and fully connected, but no prototype exists. The checklist above is the
   plan for the first one.
-- **Autorouted.** Freerouting is not length-aware. SDRAM traces are short (< 35 mm) at 100 MHz SDR, but if timing
-  margin is tight, check them in Quartus after back-annotating real trace lengths.
+- **SDRAM routing.** The [pad-to-pad route estimates](../hardware/fpga_pinout/bringup/routes.csv)
+  include a 63.44 mm path to U3 DQMH. The estimated clock paths to U2 and U3
+  are 51.17 and 27.00 mm. An external timing check of the original fit with U5
+  propagation included gives a worst select setup slack of −2.092 ns. Use the
+  [bring-up profile](../hardware/fpga_pinout/bringup/) before first power-on testing.
 - **Bus pinout.** The [Pocket port definitions](https://github.com/RndMnkIII/Analogizer/blob/main/specification/Analogizer_specifications.md)
   and [GBA contact numbering](https://consolemods.org/wiki/GBA%3AConnector_Pinouts) put bank 3 on
   pins 6–13, bank 2 on 14–21 and bank 1 on 22–29. Rev D corrects the FPGA assignment
-  without crossing PCB traces. Use the supplied Tcl in the cartridge build. Check byte order
+  without crossing PCB traces. The bring-up script installs the supplied Tcl. Check byte order
   using distinct header, high and low data patterns on the first prototype.
 - **Pocket 3.3 V mode.** If the slot only provides 3.3 V (switch not pressed), the BQ24075 sees no valid input and the
   card stays off. The shell must keep the 5 V switch pressed.

@@ -90,7 +90,10 @@ existing wiring, rip only those nets, and route incrementally.
 
 ## Gateware
 
-Use `hardware/fpga_pinout/replicant_card_pinout.tcl` as `src/cart_fpga/cart_pinout.tcl` in the companion project before compiling. Earlier assignments interchanged the header and low data bytes on the cartridge connector.
+For a Model 2A first article, use the [Rev D bring-up profile](hardware/fpga_pinout/bringup/).
+It applies the corrected cartridge pinout and sets up the shared SDRAM byte masks,
+read alignment and 80 MHz memory clock. The original 100 MHz configuration misses
+external timing in a post-fit analysis. The 50 MHz system and 25 MHz CPU clocks stay unchanged.
 
 The card is the hardware half of a "compute in the cartridge, render in the Pocket" design. The Sega Model 2/2A
 compute core that runs on it, and the matching Pocket-side core, live in

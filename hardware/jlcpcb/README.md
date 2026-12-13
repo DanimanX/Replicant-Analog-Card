@@ -18,4 +18,4 @@ Use only the files in this directory from the same commit.
 
 ## First article acceptance
 
-Use the [harness definition](../../docs/HARDWARE.md#705068-integration), [mechanical notes](../../docs/HARDWARE.md#6-mechanical) and [bring-up checklist](../../docs/HARDWARE.md#8-bring-up-checklist). The first article must establish fit, rail sequencing, temperatures, charge termination, Pocket bus operation and SDRAM timing before a production order.
+For Model 2A use the [Rev D SDRAM profile](../fpga_pinout/bringup/) before programming. Use the [harness definition](../../docs/HARDWARE.md#705068-integration), [mechanical notes](../../docs/HARDWARE.md#6-mechanical) and [bring-up checklist](../../docs/HARDWARE.md#8-bring-up-checklist). The first article must establish fit, rail sequencing, temperatures, charge termination, Pocket bus operation and SDRAM timing before a production order.
