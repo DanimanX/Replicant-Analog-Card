@@ -285,7 +285,7 @@ def define_parts():
           "14": "BQ_TMR", "15": "PGOOD_N", "16": "BQ_ISET", "17": "GND"},
          "LiPo charger + power path. USB100 (slot) / USB500 (USB-C) via EN1")
     part("J4", "JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal", "BAT", "SM03B-SRSS-TB(LF)(SN)", "C160403", "T",
-         150.0, 121.8, 0, {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "1S LiPo 705068 + 10k NTC")
+         150.0, 121.8, 0, {"1": "VBAT", "2": "BAT_NTC", "3": "GND", "MP": "GND"}, "1S LiPo 505068 via PH2 adapter + external 10k NTC")
     part("Q1", "SOT-23", "2N7002", "2N7002", "C8545", "T", 112.8, 147.0, 0,
          {"1": "CHG_N", "2": "GND", "3": "LED_G_K"}, "green 'charged' LED driver")
     part("D5", "LED_0603_1608Metric", "RED", "KT-0603R", "C2286", "T", 149.0, 116.3, 90,

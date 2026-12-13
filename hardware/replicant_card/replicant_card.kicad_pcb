@@ -5740,7 +5740,7 @@
 				)
 			)
 		)
-		(property "Note" "1S LiPo 705068 + 10k NTC"
+		(property "Note" "1S LiPo 505068 via PH2 adapter + external 10k NTC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

@@ -20,7 +20,7 @@ flowchart LR
     P1 --> U7["U7 TPS2552 eFuse"] --> U6["U6 TPS2116 priority mux"]
     USBC --> U6
     U6 -->|VIN_MUX| U12["U12 BQ24075 charger + power path"]
-    BAT["J4 1S LiPo 705068 + 10k NTC"] <--> U12
+    BAT["505068 PH2 → adapter + external 10k NTC → J4"] <--> U12
     U12 -->|VSYS 3.0-5.5 V| U8["U8 TLV62569 1.1 V"] & U9["U9 TLV62569 2.5 V"] & U10["U10 TPS63001 3.3 V buck-boost"]
     U12 --> LEDS["D5 red: charging / D6 green: charged"]
     PBUS <--> LVL["U14-U17 SN74LVC8T245 + U18 SN74LVC1T45<br/>A side = cart VCC, B side = 3.3 V"]
@@ -104,7 +104,7 @@ The Pocket slot cannot supply this on its own, so the card carries a LiPo.
 
 | Mode | From the slot | From the battery (typ / worst) | Estimated runtime at 3.7 V, 90 % usable, starting full |
 |---|---:|---:|---:|
-| Pocket only | ≤ 0.48 W | 0.63 W / 1.34 W | **13.2–14.8 h typical / 6.2–7.0 h worst** |
+| Pocket only | ≤ 0.48 W | 0.63 W / 1.34 W | 5.29 h typical / 2.49 h worst per Ah of confirmed capacity |
 | USB-C attached | 0 W | remaining current after system load, ≤500 mA input | depends on load |
 
 ### 3.4 Battery status LEDs (new)
@@ -121,16 +121,18 @@ The Pocket slot cannot supply this on its own, so the card carries a LiPo.
   when `CHG` is released.
 - D5 and D6 share a 4.8 × 4.2 mm side opening above the reset access. Check off-axis visibility on the first print.
 
-#### 705068 integration
+#### 505068 integration
 
-The 705068 designation specifies a nominal envelope. Order one protected 3.7 V nominal,
-4.2 V charge, 2500–2800 mAh pack separately. Specify 68 × 50 × 7 mm including the protection
-board and folded tabs, with insulated leads exiting toward the cable passage. Verify the
-supplier's maximum swollen envelope and temperature limits before committing to the shell.
+The selected [AliExpress listing](https://es.aliexpress.com/item/1005005989209697.html)
+offers several 3.7 V packs. Select **505068** with the two-wire PH2.0 plug.
+The design assumes a nominal 68 × 50 × 5 mm pouch. The listing title alone
+does not establish the capacity, protection circuit, maximum envelope, permitted
+charge current, full-charge voltage, temperature range or polarity of this variant.
+Before connection, verify a protected 1S pack suitable for 4.2 V charging and
+the limits below. Do not use the capacity range of the whole listing for runtime.
 
-Request the harness from the pack supplier. Recompiled uses JST-PH 2P. This design requires
-a [JST SHR-03V-S-B](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf) mating plug
-for J4 with a thermistor in thermal contact with the cell.
+The two-wire lead needs the [separate harness](../hardware/shell/battery_harness.md).
+A flat thermistor senses the pack surface. The adapter presents three signals to J4.
 
 | J4 contact | Function |
 |---|---|
@@ -139,17 +141,17 @@ for J4 with a thermistor in thermal contact with the cell.
 | 3 | Protected battery return, GND |
 
 Check polarity by pin number before connection. Do not bypass TS. The
-[TI BQ24075 datasheet, sections timer and thermistor sections](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
-describes timer scaling and temperature sensing. A 103AT-2 has a nominal 0–50 °C
-window. Require a pack rated for the actual cutoff range including tolerances or qualify
-a matching sensor before use. Confirm the cell, connector and harness current ratings
+[TI BQ24075 datasheet](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
+describes timer scaling and temperature sensing. The harness specifies a 103JT film sensor.
+Verify the actual inhibit thresholds including tolerances and thermal lag against
+the selected cell limits before charging. Confirm the cell, connector and harness current ratings
 against measured startup, discharge and charging currents.
 
 R36 programs 10 × 68 × 48 s = 9.07 h nominal fast-charge time (6.73–11.45 h
 including 1% resistor and timer factor tolerances). Precharge gets one tenth of this.
 U12 extends the timers during DPPM, VIN-DPM and thermal regulation. The 593 mA
 setpoint exceeds the 450–500 mA USB input budget. For example, at a steady 230 mA
-net charge current a 2800 mAh pack needs at least 12.2 h before allowance for taper and losses.
+net charge current, each Ah takes at least 4.35 h before taper and losses.
 Measure the actual full cycle under idle and active loads. Confirm termination, timer
 behavior and hot/cold inhibition before release. Estimated runtime assumes a full pack.
 
@@ -209,9 +211,10 @@ Dangling stubs left by incremental re-routing are removed automatically.
   [parametric source](../hardware/shell/replicant_card_shell.scad). Use support under the
   rear bridge. Clean the 1.7 mm pilots and test screw fit on a coupon before assembly.
 - The lower section is 60.5 × 7.8 mm. The tray starts at y = 40.5 mm, 1.5 mm above the nominal
-  Pocket lip. The shell measures 81.6 × 95.3 × 22.9 mm excluding screw heads. The tray cavity is 69.6 × 51.6 × 8.5 mm.
-  The bay sits 23.5 mm lower than the first Rev D version. The frame is 1.6 mm thicker
-  overall to accommodate the side plug and beveled lid. A continuous floor separates the pack from the electronics except at the lead passage.
+  Pocket lip. The shell measures 81.6 × 95.3 × 20.9 mm excluding screw heads. The tray cavity is 69.6 × 51.6 × 6.5 mm.
+  The bay sits 23.5 mm lower than the first Rev D version. The thinner pack reduces total
+  depth by 2 mm. The tray floor separates the pack from the electronics, with two
+  lead openings over the end rail beyond the PCB.
 - Print the lid with its flat inner surface on the bed. For the finish shown in the render,
   use dark graphite for the frame, slate blue for the lid, cyan paint in the recessed R
   and narrow bars, white in the wordmark and charcoal in the diagonal grip channels.
@@ -219,8 +222,8 @@ Dangling stubs left by incremental re-routing are removed automatically.
 - Dry-fit the PCB on the four ledges with the flash facing the engraved front. Check
   insertion depth, 5 V switch, USB-C seating, reset, microSD access and LED visibility.
   Use four M2 × 8 mm plastic thread-forming screws from the front, outside the board.
-- With a dummy pack, check lead clearance at the rounded insulation sleeve through the
-  3.6 × 7 mm passage. With power disconnected, feed the harness before closing the frame.
+- Dry-fit the 8 × 7 mm plug opening and 6 × 7 mm sensor opening using a dummy pack.
+  Check the insulated harness route and strain relief before closing the frame.
   Secure the external lid with four M2 × 8 mm thread-forming screws with heads under 4.4 mm diameter. Keep the pack free of
   compression. Verify the assembly and thermal behavior with the specified pack on a prototype.
 

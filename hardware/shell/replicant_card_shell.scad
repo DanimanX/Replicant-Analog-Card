@@ -1,4 +1,4 @@
-// Replicant Card Rev D — By DanimanX. Low-profile 705068 enclosure, mm.
+// Replicant Card Rev D — By DanimanX. Low-profile 505068 enclosure, mm.
 // x = KiCad x - 98.5, y = 177 - KiCad y. Local frame z points inward.
 $fn = 32;
 w = 60.5;
@@ -7,7 +7,7 @@ body = 79;
 seam = 3.9;
 rear = 6.8;
 wall = 1.6;
-pack = [68,50,7];
+pack = [68,50,5];
 gap = 0.8;
 tray = [pack.x+13.6,pack.y+2*(wall+gap),pack.z+1.5+wall];
 x0 = (w-tray.x)/2;
@@ -15,6 +15,7 @@ y0 = lip+1.5;
 top = y0+tray.y;
 frame_screws = [[-2,46],[w+2,53.5],[7,84],[w-7,84]];
 lid_screws = [for(x=[3,tray.x-3],y=[8.5,tray.y-8.5]) [x,y]];
+assert(tray.z >= 8 && top >= 94);
 assert(y0>lip && y0+wall < 55 && top>90);
 assert((tray.x-pack.x)/2-gap-3 > 1.2);
 
@@ -82,6 +83,8 @@ module frame(front) {
         }
         // Hollow the end rail between screw columns.
         translate([13,80.5,wall]) panel(w-26,top-83,depth,2.5);
+        // Route the three insulated J4 leads out of the end rail above the PCB.
+        if (!front) translate([39,76.5,wall]) cube([6,6,depth]);
         holes(frame_screws,depth,front ? 2.4 : 1.7);
     }
     for (x=[1.2,w-2.2],y=[16,31])
@@ -97,7 +100,12 @@ module back() {
         translate([(w-pack.x)/2-gap,y0+wall,-0.1])
             cube([pack.x+2*gap,pack.y+2*gap,tray.z-wall+0.1]);
         translate([x0,y0,0]) holes(lid_screws,7,1.7);
-        translate([54.5,51.5,tray.z-wall-0.1]) cube([3.6,7,2*wall+0.2]);
+        // PH2 plug and flat sensor exits into the isolated end rail.
+        // Keep the insulated inline connection away from the pouch and PCB.
+        for (slot=[[16,8],[30,6]]) {
+            translate([slot.x,83,tray.z-wall-0.1])
+                panel(slot.y,7,2*wall+0.2,0.7);
+        }
     }
 }
 
