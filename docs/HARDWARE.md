@@ -119,7 +119,7 @@ The Pocket slot cannot supply this on its own, so the card carries a LiPo.
 - **Red:** VSYS → R34 1.5k → D5 → `CHG` (open drain, low while charging).
 - **Green:** VSYS → R35 1.5k → D6 → Q1 2N7002. Q1's gate is on `CHG` with an R33 pull-up, so green lights exactly
   when `CHG` is released.
-- D5 and D6 align with two 1.6 mm windows below the battery tray.
+- D5 and D6 share a 4.8 × 4.2 mm side opening above the reset access. Check off-axis visibility on the first print.
 
 #### 705068 integration
 
@@ -208,15 +208,20 @@ Dangling stubs left by incremental re-routing are removed automatically.
 - Print the [three parts](../hardware/shell/replicant_card_shell.stl) from the
   [parametric source](../hardware/shell/replicant_card_shell.scad). Use support under the
   rear bridge. Clean the 1.7 mm pilots and test screw fit on a coupon before assembly.
-- The lower section is 60.5 × 7.8 mm. The tray begins at y = 64 mm. Overall dimensions
-  including mounting ears are 83 × 118.8 × 21.3 mm. The tray cavity is 69.6 × 51.6 × 8.5 mm.
-  A continuous floor separates the pack from the electronics except at the lead passage.
+- The lower section is 60.5 × 7.8 mm. The tray starts at y = 40.5 mm, 1.5 mm above the nominal
+  Pocket lip. The shell measures 81.6 × 95.3 × 22.9 mm excluding screw heads. The tray cavity is 69.6 × 51.6 × 8.5 mm.
+  The bay sits 23.5 mm lower than the first Rev D version. The frame is 1.6 mm thicker
+  overall to accommodate the side plug and beveled lid. A continuous floor separates the pack from the electronics except at the lead passage.
+- Print the lid with its flat inner surface on the bed. For the finish shown in the render,
+  use dark graphite for the frame, slate blue for the lid, cyan paint in the recessed R
+  and narrow bars, white in the wordmark and charcoal in the diagonal grip channels.
+  The STL contains the relief only. The grooves do not vent into the cell cavity.
 - Dry-fit the PCB on the four ledges with the flash facing the engraved front. Check
   insertion depth, 5 V switch, USB-C seating, reset, microSD access and LED visibility.
   Use four M2 × 8 mm plastic thread-forming screws from the front, outside the board.
 - With a dummy pack, check lead clearance at the rounded insulation sleeve through the
   3.6 × 7 mm passage. With power disconnected, feed the harness before closing the frame.
-  Secure the external lid with four M2 × 8 mm thread-forming screws. Keep the pack free of
+  Secure the external lid with four M2 × 8 mm thread-forming screws with heads under 4.4 mm diameter. Keep the pack free of
   compression. Verify the assembly and thermal behavior with the specified pack on a prototype.
 
 ## 7. Ordering at JLCPCB
